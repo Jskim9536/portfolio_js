@@ -21,7 +21,7 @@ async function readPage(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { currentPage } = await readPage(params);
   const title = `Blog · ${currentPage}페이지 | 김준석`;
-  const description = "경험에서 발견한 인사이트와 그 과정의 기록입니다.";
+  const description = "기획을 시작할 때 던진 질문부터 AI로 팀의 업무 방식을 바꾼 경험까지, 일하며 배운 점을 씁니다.";
   return { title, description, alternates: { canonical: blogPagePath(currentPage), languages: {} }, openGraph: { title, description, type: "website", url: blogPagePath(currentPage) }, twitter: { card: "summary_large_image", title, description } };
 }
 export default async function BlogPage({ params }: Props) {

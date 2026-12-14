@@ -318,9 +318,13 @@ body {
 .work-section { padding: 118px 0; }
 .work-heading { max-width: 760px; margin-bottom: 60px; color: var(--ink); }
 .work-heading > p:last-child, .career-heading > p:last-child { color: var(--muted); }
-.project-list { display: flex; flex-direction: column; gap: 56px; }
-.project-list > div { position: relative; }
-.project-card { position: sticky; top: 96px; display: grid; grid-template-columns: .83fr 1.17fr; min-height: 520px; overflow: hidden; border: 1px solid rgba(21,33,61,.07); border-radius: 28px; background: rgba(255,255,255,.97); box-shadow: 0 18px 54px rgba(21,33,61,.09); }
+.project-list { display: flex; gap: clamp(16px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 24px; }
+.project-list > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-list .project-card { transition: transform 240ms cubic-bezier(.2,.85,.25,1); }
+  .project-list > div[inert] .project-card { transform: scale(.975); }
+}
+.project-card { position: relative; height: 100%; display: grid; grid-template-columns: .83fr 1.17fr; min-height: 520px; overflow: hidden; border: 1px solid rgba(21,33,61,.07); border-radius: 28px; background: rgba(255,255,255,.97); box-shadow: 0 18px 54px rgba(21,33,61,.09); }
 .project-card.featured { min-height: 600px; background: var(--ice); }
 .project-copy { padding: 46px; display: flex; flex-direction: column; }
 .project-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
@@ -437,7 +441,7 @@ body {
 
 .closing-section { padding: 110px 0; color: white; background: linear-gradient(135deg, #1c5cea 0%, #1242a9 100%); }
 .closing-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 80px; align-items: end; }
-.closing-section h2 { max-width: 780px; margin-top: 18px; font-size: clamp(40px, 4.8vw, 66px); line-height: 1.1; letter-spacing: -.045em; font-weight: 620; }
+.closing-section h2 { max-width: 780px; margin-top: 18px; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.24; text-wrap: balance; letter-spacing: -.045em; font-weight: 620; }
 .closing-copy p { margin-bottom: 30px; color: rgba(255,255,255,.75); font-size: 17px; line-height: 1.7; }
 .light-button { background: white; color: var(--blue); }
 .footer { padding-top: 32px; padding-bottom: 32px; display: flex; justify-content: space-between; gap: 30px; color: var(--ink); }
@@ -469,7 +473,7 @@ body {
   .approach-list { grid-template-columns: 1fr; gap: 12px; margin-top: 52px; }
   .approach-item { min-height: 0; }
   .approach-item > span { margin-bottom: 22px; }
-  .project-list { gap: 28px; }
+
   .project-card, .project-card.featured { position: relative; top: auto; grid-template-columns: 1fr; min-height: 0; }
   .project-copy { padding: 30px 24px; }
   .project-visual { grid-row: 1; min-height: 320px; }
@@ -859,9 +863,23 @@ button:focus-visible {
   margin-top: 16px;
 }
 
-.project-list {
-  gap: 72px;
+
+.project-controls, .project-dots, .project-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+.project-controls { gap: clamp(4px, 1.5vw, 22px); margin-top: 20px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.project-controls button { cursor: pointer; color: var(--ink); border: 0; padding: 0; background: transparent; height: 44px; }
+.project-controls > button { width: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-raised); }
+.project-controls > button:hover { color: var(--blue); border-color: currentColor; }
+.project-dots button { width: 24px; }
+.project-dots button::after { content: ""; width: 7px; height: 7px; border-radius: 8px; background: var(--muted); opacity: .36; }
+.project-dots button[aria-current]::after { width: 19px; opacity: 1; background: var(--blue); }
+.project-dots button:hover::after { opacity: 1; }
+@media (max-width: 400px) { .project-controls span { display: none; } }
+@media (max-width: 350px) { .project-dots button { width: 20px; } }
+
 
 .project-card {
   grid-template-columns: .88fr 1.12fr;
@@ -869,18 +887,6 @@ button:focus-visible {
   border-color: var(--line);
   background: var(--surface-raised);
   box-shadow: 0 24px 70px rgba(19, 32, 59, .09);
-}
-
-.project-list > div:nth-child(even) .project-card {
-  grid-template-columns: 1.12fr .88fr;
-}
-
-.project-list > div:nth-child(even) .project-copy {
-  order: 2;
-}
-
-.project-list > div:nth-child(even) .project-visual-shell {
-  order: 1;
 }
 
 .project-card.featured {
@@ -1142,18 +1148,12 @@ button:focus-visible {
     font-size: clamp(46px, 13vw, 68px);
   }
 
-  .project-card,
-  .project-list > div:nth-child(even) .project-card {
+  .project-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .project-copy {
     min-width: 0;
-  }
-
-  .project-list > div:nth-child(even) .project-copy,
-  .project-list > div:nth-child(even) .project-visual-shell {
-    order: initial;
   }
 
   .project-visual-shell {
@@ -1392,4 +1392,25 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .blog-post-thumbnail img { transition: none; }
   .blog-post-link:hover .blog-post-thumbnail img { transform: none; }
+}
+
+.project-toggle { display: none; }
+@media (max-width: 900px) {
+  .work-heading { margin-bottom: 24px; }
+  .project-carousel { display: flex; flex-direction: column; }
+  .project-controls { order: -1; margin: 0 0 14px; }
+  .project-card { height: auto; grid-template-rows: auto 1fr; }
+  .project-copy { padding: 22px 20px; }
+  .project-copy h3 { font-size: 24px; margin: 12px 0; }
+  .project-toggle { display: block; align-self: flex-start; min-height: 44px; padding: 0; border: none; background: transparent; color: var(--blue); cursor: pointer; font-size: 14px; }
+  .project-toggle[aria-expanded="false"] + ul { display: none; }
+  .project-copy ul { margin-top: 0; }
+  .project-metric { padding-top: 10px; }
+  .project-visual-shell { align-self: start; }
+  .project-visual { flex: none; }
+  .project-list { align-items: flex-start; }
+  .footer > div:last-child { flex-wrap: wrap; }
+  .project-visual.qc-workflow-visual { min-height: max-content; }
+  .qc-workflow { gap: 18px; padding: 16px 0; }
+  .qc-workflow li { padding: 12px; }
 }
