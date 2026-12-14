@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Blog
+
+CMS 없이 `content/blog/*.mdx`로 글을 관리합니다. [글 작성 가이드](docs/blog-writing.md)와 [초안 템플릿](content/blog/post-template.mdx)을 참고하세요. `/blog`에 글 목록이 표시되고, `draft: true`인 글은 공개되지 않습니다. 글 변경은 재배포해야 반영됩니다.
+
 ## Getting Started
 
 First, run the development server:

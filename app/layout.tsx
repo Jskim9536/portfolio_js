@@ -3,13 +3,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://junseok.vercel.app"),
-  title: "김준석 | AI-native Product Owner",
+  title: "김준석 | 프로덕트 오너",
   description:
-    "문제 정의부터 제품 출시와 운영 성과까지 연결하는 AI-native Product Owner 김준석입니다.",
+    "회사 운영 비용을 줄이고 매출을 성장시키는 프로덕트 오너 김준석입니다. 창업과 글로벌 커머스 운영 경험, AI를 활용한 제품 개발·운영 개선 사례를 소개합니다.",
   alternates: { canonical: "/", languages: { ko: "/", en: "/en" } },
   openGraph: {
-    title: "김준석 | AI-native Product Owner",
-    description: "문제 정의부터 제품 출시와 운영 성과까지 연결합니다.",
+    title: "김준석 | 프로덕트 오너",
+    description: "회사 운영 비용 절감과 매출 성장으로 이어진 제품 기획·출시·운영 개선 사례를 소개합니다.",
     url: "https://junseok.vercel.app",
     siteName: "Junseok Kim Portfolio",
     locale: "ko_KR",

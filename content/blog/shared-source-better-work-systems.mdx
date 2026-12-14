@@ -1,0 +1,54 @@
+---
+title: "좋은 업무 시스템은 정보를 옮기지 않는다"
+description: "애플 실리콘의 통합 메모리에서 떠올린 업무 시스템의 원칙. 하나의 원본과 역할별 뷰로 정보 전달의 병목을 줄이는 방법."
+publishedAt: "2026-05-13"
+publishedTime: "2026-05-13T00:59:34.342+09:00"
+tags: ["업무 시스템", "PM", "지식 관리"]
+sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7459995697669464064/"
+sourcePlatform: "LinkedIn"
+sourceDateMethod: "activity-id-timestamp"
+draft: false
+image: "/blog/shared-source-better-work-systems/thumbnail.jpg"
+imageAlt: "통합 메모리 구조 다이어그램"
+bodyFormat: "plain"
+---
+
+Apple의 M series 칩을 보면서, 좋은 업무 시스템은
+본질적으로 M chip의 아키텍처와
+비슷할 수 있겠다는 생각을 했습니다.
+
+애플 실리콘이 로컬 LLM 머신으로 인정받는 이유 중 하나는
+바로 통합 메모리 구조 때문인데요.
+
+메모리의 데이터를 여기저기 옮기지 않고
+CPU, GPU가 같은 메모리를 바라보니
+데이터 이동 병목이 줄어드는 구조입니다.
+
+이걸 보면서 PM 업무를 위해 DB를 설계할 때도
+비슷하다고 느꼈습니다.
+
+저는 대부분 상황에서 Notion이든 monday든 세팅할 때
+가능하면 업무 시스템 DB는 하나의 source로 유지하려고 합니다.
+
+각 팀이나 팀원은 역할별로
+자기에게 필요한 형태의 view 또는 데이터만 가져가고,
+원본 데이터는 한곳에 쌓이게 하는 방식입니다.
+
+그래야 같은 정보를 여러 번 복사하지 않아도 되고,
+누구나 같은 데이터를 보게 되니
+커뮤니케이션 병목이 줄어들고
+위임 및 의사결정 속도를 높힐 수 있습니다.
+
+앞으로는 여기에 AI가 붙으면서
+더 단순한 구조도 가능해질 것 같습니다.
+
+Notion, monday와 같은 SaaS 대신
+raw DB를 AWS 같은 곳에 두고,
+MCP를 통해 AI가 필요한 형태로 읽고 정리해주는 방식도
+자연스러워질 수 있겠다는 생각이 듭니다.
+
+아무튼,
+제가 생각하는 좋은 업무 시스템이란
+정보를 더 많이 전달하게 만드는 것이 아니라,
+정보가 불필요하게 이동하지 않아도
+필요한 팀원이 바로 접근할 수 있게 만드는 것 아닐까 싶습니다.

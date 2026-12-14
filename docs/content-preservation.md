@@ -14,6 +14,7 @@ This document prevents future redesigns from silently removing public portfolio 
 | L’Oréal BigBang award | Recognition & Leadership | Restored |
 | Hyundai Hack A Road award | Recognition & Leadership | Restored |
 | UNIST rowing, third overall | Recognition & Leadership | Restored |
+| QC fault and visit-management CRM | Selected work | Added from December 2026 source; public workflow diagram only |
 | AI, tools, and ways of working | Foundation & Tools | Restored |
 | UNIST education | Foundation & Tools | Restored |
 | Legacy “-90% WMS resources” | AI-DLC planning omission reduction | Corrected to the latest Career DB evidence; not duplicated under the unsupported WMS label |

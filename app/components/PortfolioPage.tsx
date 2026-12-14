@@ -11,6 +11,8 @@ import ApproachScene from "./ApproachScene";
 import ProjectVisual from "./ProjectVisual";
 import ScrollProgress from "./ScrollProgress";
 import { copy, type Locale } from "../content";
+import BlogPreview from "./blog/BlogPreview";
+import type { PostSummary } from "@/lib/blog";
 
 const companies = [
   { name: "EVAR", logo: "/img/evar-logo.png", width: 165, height: 42 },
@@ -22,7 +24,7 @@ const companies = [
 
 type ThemePreference = "light" | "dark" | "system";
 
-export default function PortfolioPage({ locale }: { locale: Locale }) {
+export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; posts?: PostSummary[] }) {
   const [languageSelection, setLanguageSelection] = useState<Locale>(locale);
   const t = copy[locale];
   const router = useRouter();
@@ -94,7 +96,10 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
       if (!preferencesRef.current?.contains(event.target as Node)) setPreferencesOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPreferencesOpen(false);
+      if (event.key === "Escape") {
+        setPreferencesOpen(false);
+        setMenuOpen(false);
+      }
     };
     document.addEventListener("pointerdown", closePreferences);
     document.addEventListener("keydown", closeOnEscape);
@@ -115,6 +120,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
             <a href="#approach">{t.nav.approach}</a>
             <a href="#career">{t.nav.career}</a>
             <a href="#recognition">{t.nav.recognition}</a>
+            <Link href="/blog">Blog</Link>
           </div>
           <div className="nav-actions">
             <div
@@ -177,7 +183,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
               </AnimatePresence>
             </div>
             <a href="#contact" className="nav-contact">{t.nav.contact}</a>
-            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label="Menu">
+            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={locale === "ko" ? (menuOpen ? "메뉴 닫기" : "메뉴 열기") : (menuOpen ? "Close menu" : "Open menu")}>
               <span /><span />
             </button>
           </div>
@@ -189,6 +195,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
               <a href="#approach" onClick={() => setMenuOpen(false)}>{t.nav.approach}</a>
               <a href="#career" onClick={() => setMenuOpen(false)}>{t.nav.career}</a>
               <a href="#recognition" onClick={() => setMenuOpen(false)}>{t.nav.recognition}</a>
+              <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
               <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
             </motion.div>
           )}
@@ -225,7 +232,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
 
         <section className="work-section section-shell" id="work">
           <AnimateIn className="work-heading">
-            <p className="section-context">CASE STUDIES 2020-2026</p>
+            <p className="section-context">{locale === "ko" ? "주요 프로젝트 · 2020–2026" : "SELECTED WORK 2020–2026"}</p>
             <h2>{t.selected}</h2>
             <p>{t.projectIntro}</p>
           </AnimateIn>
@@ -240,12 +247,14 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
                     <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
                     <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
                   </div>
-                  <ProjectVisual id={project.id} image={project.image} imageAlt={project.imageAlt} />
+                  <ProjectVisual id={project.id} image={project.image} imageAlt={project.imageAlt} locale={locale} />
                 </article>
               </AnimateIn>
             ))}
           </div>
         </section>
+
+        <BlogPreview posts={posts} locale={locale} />
 
         <section className="foundation-section">
           <div className="section-shell">

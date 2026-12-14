@@ -8,14 +8,29 @@ interface ProjectVisualProps {
   id: string;
   image: string;
   imageAlt: string;
+  locale?: "ko" | "en";
 }
 
-export default function ProjectVisual({ id, image, imageAlt }: ProjectVisualProps) {
+export default function ProjectVisual({ id, image, imageAlt, locale = "ko" }: ProjectVisualProps) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-12, 12]);
   const scale = useTransform(scrollYProgress, [0, .5, 1], reduced ? [1, 1, 1] : [1.025, 1, 1.025]);
+
+  if (id === "qc-crm") {
+    const steps = locale === "ko"
+      ? [["고장 접수", "고객사 엑셀·관리 시트"], ["통합 CRM", "공통 티켓·상태·처리 이력"], ["배정·방문 계획", "담당자·지도·방문 순서"]]
+      : [["Fault intake", "Customer spreadsheets and tracking sheets"], ["Shared CRM", "Tickets, status, and case history"], ["Assignment and visits", "Owners, maps, and visit order"]];
+    return <div className="project-visual-shell">
+      <figure ref={ref} className="project-visual qc-workflow-visual" aria-label={imageAlt}>
+        <motion.ol className="qc-workflow" style={{ y }}>
+          {steps.map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}
+        </motion.ol>
+      </figure>
+      <p className="evidence-caption">{imageAlt}</p>
+    </div>;
+  }
 
   if (id === "ai-call-center") {
     return (
