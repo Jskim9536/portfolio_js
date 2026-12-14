@@ -130,7 +130,7 @@ export const copy = {
       },
     ],
     moreEyebrow: "PRODUCT OWNERSHIP FOUNDATION",
-    moreTitle: "직접 맡은 제품과 사업",
+    moreTitle: "직접 맡은 제품과 비즈니스",
     more: [
       { period: "2026-현재", company: "EV PAY", role: "전기차 충전자용 모바일 앱 · Product Owner", desc: "충전기의 QR 코드를 스캔해 충전을 시작하고, 실시간 충전 상태·완료 알림·이용 기록을 확인하는 사용자용 앱입니다. 제품 운영과 기능 개선을 담당하고 있습니다.", image: "/img/portfolio/evar/evpay/mypage-tmoney-reward-flow.png", alt: "EV PAY 충전 통계와 크레딧 및 회원카드 기능 화면", href: "https://play.google.com/store/apps/details?id=kr.co.evar.evpay&hl=ko", link: "Google Play에서 보기" },
       { period: "2026", company: "EV Square 2.0 · NOVA", role: "전기차 충전기 관리 SaaS · Lead Product Manager", desc: "충전 사업자가 충전기 상태, 원격 제어, 매출·정산, 사용자 권한을 한곳에서 관리하는 기업용 소프트웨어입니다. 기존 EV Square를 여러 고객사가 사용할 수 있는 2.0 제품으로 개편했습니다.", image: "/img/portfolio/evar/evsquare/dashboard-overview.png", alt: "EV Square 2.0 충전 운영 대시보드", href: "", link: "" },
