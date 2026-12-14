@@ -1142,6 +1142,15 @@ button:focus-visible {
     font-size: clamp(46px, 13vw, 68px);
   }
 
+  .project-card,
+  .project-list > div:nth-child(even) .project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-copy {
+    min-width: 0;
+  }
+
   .project-list > div:nth-child(even) .project-copy,
   .project-list > div:nth-child(even) .project-visual-shell {
     order: initial;
@@ -1339,6 +1348,13 @@ button:focus-visible {
 [data-resolved-theme="dark"] .bar-before { background: #46546d; }
 
 /* File-based blog discovery, shared by the homepage and article index. */
+.qc-workflow-visual { display: grid; place-items: center; background: var(--surface-soft); }
+.qc-workflow { display: grid; gap: 32px; width: min(80%, 400px); list-style: none; padding: 32px 0; }
+.qc-workflow li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; border-radius: 12px; background: var(--surface-raised); }
+.qc-workflow li:not(:last-child)::after { content: ""; position: absolute; top: 100%; left: 50%; height: 32px; width: 2px; background: var(--blue); opacity: .4; }
+.qc-workflow strong { color: var(--ink); font-size: 20px; font-weight: 650; }
+.qc-workflow span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
 .blog-preview { padding-block: 100px; }
 .blog-preview-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 36px; }
 .blog-preview-heading h2 { font-size: clamp(30px, 3.5vw, 42px); font-weight: 700; line-height: 1.3; letter-spacing: -.025em; }

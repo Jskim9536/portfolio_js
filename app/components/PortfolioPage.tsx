@@ -244,7 +244,7 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
                     <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
                     <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
                   </div>
-                  <ProjectVisual id={project.id} image={project.image} imageAlt={project.imageAlt} />
+                  <ProjectVisual id={project.id} image={project.image} imageAlt={project.imageAlt} locale={locale} />
                 </article>
               </AnimateIn>
             ))}

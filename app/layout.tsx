@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://junseok.vercel.app"),
   title: "김준석 | 프로덕트 오너",
   description:
-    "전기차 충전 서비스를 기획하고 AI로 개발과 운영 방식을 개선하는 프로덕트 오너 김준석입니다. 창업·글로벌 커머스 운영 경험과 제품 출시 사례를 소개합니다.",
+    "회사 운영 비용을 줄이고 매출을 성장시키는 프로덕트 오너 김준석입니다. 창업과 글로벌 커머스 운영 경험, AI를 활용한 제품 개발·운영 개선 사례를 소개합니다.",
   alternates: { canonical: "/", languages: { ko: "/", en: "/en" } },
   openGraph: {
     title: "김준석 | 프로덕트 오너",
-    description: "전기차 충전 서비스 기획, AI를 활용한 개발·운영 개선, 창업과 글로벌 커머스 경험을 소개합니다.",
+    description: "회사 운영 비용 절감과 매출 성장으로 이어진 제품 기획·출시·운영 개선 사례를 소개합니다.",
     url: "https://junseok.vercel.app",
     siteName: "Junseok Kim Portfolio",
     locale: "ko_KR",
