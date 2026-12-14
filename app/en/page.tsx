@@ -3,8 +3,8 @@ import PortfolioPage from "../components/PortfolioPage";
 import { getPostSummaries } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Junseok Kim | AI-Native Product Owner",
-  description: "AI-native Product Owner connecting problem definition, hands-on building, and measurable product outcomes.",
+  title: "Junseok Kim | Product Owner",
+  description: "Product Owner working on EV charging services and using AI to improve product development and operations. Explore my work in product delivery, entrepreneurship, and global commerce.",
   alternates: { canonical: "/en", languages: { ko: "/", en: "/en" } },
 };
 

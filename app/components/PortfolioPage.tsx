@@ -229,7 +229,7 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
 
         <section className="work-section section-shell" id="work">
           <AnimateIn className="work-heading">
-            <p className="section-context">CASE STUDIES 2020-2026</p>
+            <p className="section-context">{locale === "ko" ? "주요 프로젝트 · 2020–2026" : "SELECTED WORK 2020–2026"}</p>
             <h2>{t.selected}</h2>
             <p>{t.projectIntro}</p>
           </AnimateIn>
