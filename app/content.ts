@@ -7,17 +7,17 @@ export const copy = {
     switchHref: "/en",
     nav: { work: "프로젝트", approach: "일하는 방식", career: "경력", recognition: "수상·활동", contact: "연락하기" },
     hero: {
-      eyebrow: "Product Owner · Former founder",
+      eyebrow: "창업 경험을 갖춘 프로덕트 오너",
       title: "Junseok Kim",
-      body: "회사 운영 비용을 줄이고 매출을 성장시키는 프로덕트 오너 김준석입니다. 창업과 글로벌 커머스 운영 경험을 바탕으로 제품을 기획·출시하고, AI로 개발과 운영 방식을 개선합니다.",
+      body: "회사 운영 비용을 줄이고 매출을 성장시키는 프로덕트 오너 김준석입니다. 창업과 글로벌 커머스 운영을 경험했고, 현재 EVAR에서 전기차 충전 서비스의 기획·출시와 AI를 활용한 업무 개선을 맡습니다.",
       primary: "대표 프로젝트 보기",
       secondary: "LinkedIn",
     },
     impacts: [
       {"value": "약 50%", "label": "외주 상담 위탁료 절감", "note": "AI 이용료 별도"},
       {"value": "약 3배", "label": "글로벌 커머스 연간 매출", "note": "2024→2025 사업 매출"},
-      {"value": "약 8배", "label": "SW 조직 배포 생산성", "note": "인력 보정 제품 배포량 기준 추정"},
-      {"value": "50→10분", "label": "QC 일일 관리 시간", "note": "평균 약 50분에서 10분 이내로 단축"},
+      {"value": "약 8배", "label": "제품팀 배포 생산성", "note": "인력 보정 제품 배포량 기준 추정"},
+      {"value": "50→10분", "label": "고장·방문 관리 시간", "note": "평균 약 50분에서 10분 이내로 단축"},
     ],
     approach: {
       eyebrow: "PRODUCT OPERATING MODEL",
@@ -186,7 +186,7 @@ export const copy = {
     hero: {
       eyebrow: "Product Owner · Former founder",
       title: "Junseok Kim",
-      body: "I’m Junseok Kim, a Product Owner who reduces business operating costs and grows revenue. With experience in founding a company and running global commerce, I plan and launch products and use AI to improve development and operations.",
+      body: "I’m Junseok Kim, a Product Owner who reduces business operating costs and grows revenue. After founding a company and running global commerce operations, I now plan and launch EV charging services at EVAR and use AI to improve workflows.",
       primary: "View selected work",
       secondary: "LinkedIn",
     },
@@ -194,7 +194,7 @@ export const copy = {
       {"value": "~50%", "label": "Lower outsourced support fees", "note": "Excludes AI service fees"},
       {"value": "~3×", "label": "Annual commerce revenue", "note": "Business revenue, 2024→2025"},
       {"value": "~8×", "label": "Software delivery productivity", "note": "Estimated product releases, adjusted for team size"},
-      {"value": "50→10m", "label": "Daily QC administration", "note": "From ~50 minutes on average to within 10"},
+      {"value": "50→10m", "label": "Fault and visit administration", "note": "From ~50 minutes on average to within 10"},
     ],
     approach: {
       eyebrow: "PRODUCT OPERATING MODEL",

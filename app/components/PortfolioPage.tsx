@@ -96,7 +96,10 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
       if (!preferencesRef.current?.contains(event.target as Node)) setPreferencesOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPreferencesOpen(false);
+      if (event.key === "Escape") {
+        setPreferencesOpen(false);
+        setMenuOpen(false);
+      }
     };
     document.addEventListener("pointerdown", closePreferences);
     document.addEventListener("keydown", closeOnEscape);
@@ -180,7 +183,7 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
               </AnimatePresence>
             </div>
             <a href="#contact" className="nav-contact">{t.nav.contact}</a>
-            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label="Menu">
+            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={locale === "ko" ? (menuOpen ? "메뉴 닫기" : "메뉴 열기") : (menuOpen ? "Close menu" : "Open menu")}>
               <span /><span />
             </button>
           </div>

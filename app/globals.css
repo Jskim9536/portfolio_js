@@ -1348,6 +1348,13 @@ button:focus-visible {
 [data-resolved-theme="dark"] .bar-before { background: #46546d; }
 
 /* File-based blog discovery, shared by the homepage and article index. */
+@media (max-width: 899px) {
+  .menu-button, .preferences-trigger { min-width: 44px; min-height: 44px; }
+  .hero-actions .text-link, .blog-preview-more .text-link, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .project-copy li { font-size: 14px; line-height: 1.7; }
+  .project-metric span, .impact-item span { font-size: 12px; line-height: 1.6; }
+}
+
 .qc-workflow-visual { display: grid; place-items: center; background: var(--surface-soft); }
 .qc-workflow { display: grid; gap: 32px; width: min(80%, 400px); list-style: none; padding: 32px 0; }
 .qc-workflow li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; border-radius: 12px; background: var(--surface-raised); }
