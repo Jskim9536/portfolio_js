@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioPage from "../components/PortfolioPage";
+import { getPostSummaries } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Junseok Kim | AI-Native Product Owner",
@@ -7,6 +8,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/en", languages: { ko: "/", en: "/en" } },
 };
 
-export default function EnglishHome() {
-  return <PortfolioPage locale="en" />;
+export default async function EnglishHome() {
+  return <PortfolioPage locale="en" posts={await getPostSummaries()} />;
 }

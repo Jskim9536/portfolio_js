@@ -11,6 +11,8 @@ import ApproachScene from "./ApproachScene";
 import ProjectVisual from "./ProjectVisual";
 import ScrollProgress from "./ScrollProgress";
 import { copy, type Locale } from "../content";
+import BlogPreview from "./blog/BlogPreview";
+import type { PostSummary } from "@/lib/blog";
 
 const companies = [
   { name: "EVAR", logo: "/img/evar-logo.png", width: 165, height: 42 },
@@ -22,7 +24,7 @@ const companies = [
 
 type ThemePreference = "light" | "dark" | "system";
 
-export default function PortfolioPage({ locale }: { locale: Locale }) {
+export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; posts?: PostSummary[] }) {
   const [languageSelection, setLanguageSelection] = useState<Locale>(locale);
   const t = copy[locale];
   const router = useRouter();
@@ -115,6 +117,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
             <a href="#approach">{t.nav.approach}</a>
             <a href="#career">{t.nav.career}</a>
             <a href="#recognition">{t.nav.recognition}</a>
+            <Link href="/blog">Blog</Link>
           </div>
           <div className="nav-actions">
             <div
@@ -189,6 +192,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
               <a href="#approach" onClick={() => setMenuOpen(false)}>{t.nav.approach}</a>
               <a href="#career" onClick={() => setMenuOpen(false)}>{t.nav.career}</a>
               <a href="#recognition" onClick={() => setMenuOpen(false)}>{t.nav.recognition}</a>
+              <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
               <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
             </motion.div>
           )}
@@ -246,6 +250,8 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
             ))}
           </div>
         </section>
+
+        <BlogPreview posts={posts} locale={locale} />
 
         <section className="foundation-section">
           <div className="section-shell">

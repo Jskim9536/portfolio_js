@@ -1,0 +1,55 @@
+---
+title: "M1 Max로 로컬 LLM을 돌려봤다"
+description: "M1 Max 32GB에서 Gemma 4를 실행해 본 개인 사용 기록. 속도와 답변 품질을 살피고 작업별 모델 분담을 고민했다."
+publishedAt: "2026-04-09"
+publishedTime: "2026-04-09T23:02:10.579+09:00"
+tags: ["로컬 LLM", "AI", "사용기"]
+sourceUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7448007354421321728/"
+sourcePlatform: "LinkedIn"
+sourceDateMethod: "activity-id-timestamp"
+draft: false
+image: "/blog/local-gemma-on-m1-max/thumbnail.jpg"
+imageAlt: "M1 Max에서 실행한 로컬 모델 성능 비교"
+bodyFormat: "plain"
+---
+
+claude code를 쓰다 보면,
+생각보다 토큰 압박이 꽤 신경 쓰입니다.
+그래서 이번에 google이 공개한 gemma 4를
+로컬에서 한번 돌려봤습니다.
+
+예전에 사둔 m1 max 32gb 맥북이
+아직도 꽤 쓸 만한지 궁금하기도 했고요.
+m1에서도 ollama가
+mlx(애플 실리콘용으로 최적화된 머신러닝 프레임워크)
+기반 가속을 활용할 수 있다 보니,
+
+“이 정도 구형(?) 맥에서도
+최신 오픈 llm이 어디까지 돌아갈까?”가 제일 궁금했습니다.
+
+그래서 ollama로 두 가지 모델을 올려봤습니다.
+- gemma 4 e4b
+- gemma 4 26b
+
+결과만 보면:
+- 경량 모델은 약 51 tps(token per second)
+- 26b 모델은 약 43 tps
+
+생각보다 26b도 꽤 잘 돌아갔습니다...!
+(* 프롬프트를 완전히 동일하게 맞춘 건 아니라서 참고용입니다.)
+
+무엇보다 m1 max 32gb에서
+이런 최신 로컬 llm이 돌아간다는 점이 인상적이었습니다.
+
+다만 써본 체감으로는,
+“속도”만 보면 경량 모델도 충분히 빠르지만,
+실제 답변 품질까지 감안하면 26b 이상부터가 실사용에 더 가깝다고 느꼈습니다.
+
+- 가벼운 요약, 초안 작성, 단순 정리 → 로컬 gemma
+- 복잡한 추론, 긴 컨텍스트, 중요한 산출물 → claude code
+
+이렇게 작업별로 모델을 나누면
+토큰 비용도 어느 정도 아낄 수 있을 것 같습니다.
+
+무엇보다 m1 max가 나온 지 한참 됐는데도
+최신 오픈 llm을 아직 이 정도로 받아내는 걸 보니 괜히 좀 기특합니다..🥹
