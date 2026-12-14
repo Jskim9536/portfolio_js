@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { SlidersHorizontal } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, SlidersHorizontal } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import AnimateIn from "./AnimateIn";
@@ -27,6 +27,17 @@ type ThemePreference = "light" | "dark" | "system";
 export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; posts?: PostSummary[] }) {
   const [languageSelection, setLanguageSelection] = useState<Locale>(locale);
   const t = copy[locale];
+  const track = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [current, setCurrent] = useState(0);
+  const total = t.projects.length;
+  function showProject(index: number) {
+    const row = track.current;
+    if (!row) return;
+    const next = (index + total) % total;
+    row.scrollTo({ left: (row.scrollWidth - row.clientWidth) * next / (total - 1), behavior: reduced || Math.abs(next - current) > 1 ? "instant" : "smooth" });
+  }
+
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
@@ -35,6 +46,34 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
   const languageTimerRef = useRef<number | null>(null);
   const themeInitializedRef = useRef(false);
   const reduced = useReducedMotion() ?? false;
+
+  // A trackpad can send many wheel events for one flick. Keep vertical scrolling native.
+  useEffect(() => {
+    const row = track.current;
+    if (!row) return;
+    let lastWheel = -Infinity;
+    let delta = 0;
+    let moved = false;
+    function onWheel(event: WheelEvent) {
+      if (!row || event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      if (event.timeStamp - lastWheel > 160) {
+        moved = false;
+        delta = 0;
+      }
+      lastWheel = event.timeStamp;
+      if (moved) return;
+      delta += event.deltaX;
+      if (event.deltaMode === 0 && Math.abs(delta) < 12) return;
+      moved = true;
+      const step = (row.scrollWidth - row.clientWidth) / (total - 1);
+      if (!step) return;
+      const next = Math.round(row.scrollLeft / step) + Math.sign(delta);
+      row.scrollTo({ left: next * step, behavior: reduced ? "instant" : "smooth" });
+    }
+    row.addEventListener("wheel", onWheel, { passive: false });
+    return () => row.removeEventListener("wheel", onWheel);
+  }, [reduced, total]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -236,21 +275,51 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
             <h2>{t.selected}</h2>
             <p>{t.projectIntro}</p>
           </AnimateIn>
-          <div className="project-list">
-            {t.projects.map((project, index) => (
-              <AnimateIn key={project.id}>
-                <article className={`project-card ${index === 0 ? "featured" : ""}`}>
-                  <div className="project-copy">
-                    <div className="project-meta"><div><p className="project-label">{project.label}</p><span className="project-company">{project.company}</span></div></div>
-                    <h3>{project.title}</h3>
-                    <p className="project-summary">{project.summary}</p>
-                    <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                    <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
-                  </div>
-                  <ProjectVisual id={project.id} image={project.image} imageAlt={project.imageAlt} locale={locale} />
-                </article>
-              </AnimateIn>
-            ))}
+          <div className="project-carousel" role="region" aria-label={t.selected} aria-roledescription={locale === "ko" ? "슬라이드" : "carousel"}
+            onKeyDown={event => {
+              if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+              event.preventDefault();
+              showProject(current + (event.key === "ArrowLeft" ? -1 : 1));
+            }}>
+            <div className="project-list" ref={track} tabIndex={0} aria-label={t.selected} role="group"
+              onScroll={({ currentTarget: row }) => {
+                const distance = row.scrollWidth - row.clientWidth;
+                if (distance <= 0) return;
+                const index = Math.max(0, Math.min(total - 1, Math.round(row.scrollLeft * (total - 1) / distance)));
+                if (index !== current) {
+                  setExpanded(null);
+                  setCurrent(index);
+                }
+              }}>
+              {t.projects.map((project, index) => (
+                <div key={project.id} inert={index !== current}>
+                  <article className={`project-card ${index === 0 ? "featured" : ""}`}>
+                    <div className="project-copy">
+                      <div className="project-meta"><div><p className="project-label">{project.label}</p><span className="project-company">{project.company}</span></div></div>
+                      <h3>{project.title}</h3>
+                      <p className="project-summary">{project.summary}</p>
+                      <button className="project-toggle" aria-expanded={expanded === project.id}
+                        onClick={() => setExpanded(expanded === project.id ? null : project.id)}>
+                        {expanded === project.id ? (locale === "ko" ? "세부 내용 접기 −" : "Hide details −") : (locale === "ko" ? "세부 내용 보기 +" : "Show details +")}
+                      </button>
+                      <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+                      <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
+                    </div>
+                    <ProjectVisual id={project.id} image={project.image} imageAlt={project.imageAlt} locale={locale} />
+                  </article>
+                </div>
+              ))}
+            </div>
+            <div className="project-controls">
+              <button onClick={() => showProject(current - 1)} aria-label={locale === "ko" ? "이전 프로젝트" : "Previous project"}><ArrowLeft size={20} /></button>
+              <div className="project-dots">
+                {t.projects.map((project, index) => (
+                  <button key={project.id} aria-label={project.title} title={project.title} aria-current={index === current ? "true" : undefined} onClick={() => showProject(index)} />
+                ))}
+              </div>
+              <span aria-live="polite" aria-atomic="true">{current + 1} / {total}</span>
+              <button onClick={() => showProject(current + 1)} aria-label={locale === "ko" ? "다음 프로젝트" : "Next project"}><ArrowRight size={20} /></button>
+            </div>
           </div>
         </section>
 
@@ -374,7 +443,7 @@ export default function PortfolioPage({ locale, posts = [] }: { locale: Locale; 
 
       <footer className="footer section-shell">
         <div><b>JUNSEOK KIM</b></div>
-        <div><a href="mailto:jskim9536@gmail.com">Email</a><a href="https://www.linkedin.com/in/junseok-kim-2611351b6/" target="_blank" rel="noreferrer">LinkedIn</a><a href={t.switchHref}>{t.localeName === "한국어" ? "English" : "한국어"}</a></div>
+        <div><a href="mailto:jskim9536@gmail.com">jskim9536@gmail.com</a><a href="https://www.linkedin.com/in/junseok-kim-2611351b6/" target="_blank" rel="noreferrer">LinkedIn</a><a href={t.switchHref}>{t.localeName === "한국어" ? "English" : "한국어"}</a></div>
       </footer>
     </>
   );

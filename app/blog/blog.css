@@ -83,7 +83,7 @@ html:has(.blog-site), body:has(.blog-site) { background: #fff; color-scheme: lig
 /* Editorial image-and-text rows; keep the portfolio's own theme separate. */
 .blog-site .blog-post-list { display: grid; gap: 48px; }
 .blog-site .blog-post-row, .blog-site .blog-post-row:last-child { border: 0; }
-.blog-site .blog-post-link { flex-direction: row; gap: 36px; padding: 0; justify-content: flex-end; min-height: 174px; }
+.blog-site .blog-post-link { flex-direction: row; gap: 36px; padding: 0; justify-content: flex-start; min-height: 174px; }
 .blog-site .blog-post-copy { flex: 1; }
 .blog-site .blog-post-copy h2 { font-size: 26px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
 .blog-site .blog-post-copy > p { margin: 12px 0 18px; line-height: 1.75; }
